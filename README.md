@@ -1,105 +1,312 @@
-# Olist E-commerce Customer Analytics Dashboard (Power BI)
+# Olist E-Commerce Customer Analytics Dashboard
 
-An interactive 6-page Power BI report analyzing sales, customers, delivery performance and payments for a Brazilian online marketplace.
+### 📊 An interactive Power BI dashboard exploring 99K+ Brazilian e-commerce orders
 
-![Overview page](images/overview.png)
-<!-- Add a screenshot of each page in an /images folder -->
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+![Power BI](https://img.shields.io/badge/Power%20BI-Report-F2C811?logo=powerbi&logoColor=black)
+![DAX](https://img.shields.io/badge/DAX-Formula%20Language-blue)
 
-## Business question
+> **Build status:** No automated build or CI workflow is configured for this Power BI report.
 
-> Where is revenue concentrated, how well are orders delivered, and how do delivery performance and customer behavior affect satisfaction and repeat purchases?
+![Overview Dashboard](Overview.png)
 
-## Dataset
+## 📌 Project Overview
 
-- **Source:** Brazilian E-Commerce Public Dataset by Olist (Kaggle).
-- **Tables used (9):** orders, order items, payments, reviews, customers, sellers, products, geolocation, product category translation.
-- **Period analyzed:** January 2017 to August 2018. Late 2016 and the end of 2018 contain only a few orders, so they are excluded from trend charts.
-- **Scale:** about 99K orders and 96K unique customers.
+This project delivers an interactive business intelligence solution for the Olist marketplace. It transforms approximately 99K order records into actionable insights across sales performance, customer behavior, delivery operations, payment trends, and regional performance.
 
-## Data preparation (Power Query)
+The report combines an analytical data model with synchronized slicers and executive KPIs, enabling users to explore both high-level trends and detailed product, customer, and logistics patterns.
 
-| Issue | Treatment |
+**Primary questions answered**
+
+- Where is revenue concentrated across categories, products, states, and time?
+- Which customer segments drive repeat purchasing and retention?
+- How does delivery performance vary by state and month?
+- How does delivery delay affect customer review scores?
+- Which payment methods and installment patterns dominate purchasing behavior?
+
+## ✨ Key Features
+
+- Six report pages for executive overview, sales, customers, delivery, payments, and recommendations.
+- Synchronized Year, Month, and State slicers with visual cross-filtering and highlighting.
+- DAX measures for sales, orders, customer retention, delivery performance, reviews, and payment mix.
+- RFM customer segmentation for recency, frequency, and monetary analysis.
+- Power Query preparation and a dimensional data model for marketplace orders and related entities.
+- In-report insights that summarize observed business patterns and recommendations.
+
+---
+
+## 📊 Dashboard at a Glance
+
+| Metric | Dashboard Value |
+|---|---:|
+| Total sales | R$ 13.59M |
+| Total orders | 96K |
+| Unique customers | 93.356K |
+| Average order value | R$ 140.88 |
+| Average review | 4.10 |
+| Late delivery rate | 6.77% |
+| Repeat customer rate | 3.00% |
+| Payment value | R$ 16.01M |
+| Credit card share | 78.34% |
+
+---
+
+## 🖥️ Dashboard Pages
+
+### 1. Executive Overview
+
+Provides a consolidated view of sales, orders, customer value, review scores, delivery performance, monthly trends, category leaders, and state-level order distribution.
+
+![Executive Overview](Overview.png)
+
+### 2. Sales and Products
+
+Analyzes seller performance, category share, weekday sales, and the products contributing the most units and revenue.
+
+![Sales and Products](Sales.png)
+
+### 3. Customer Analytics
+
+Uses customer-level identifiers to examine city concentration, RFM segments, customer value, and the new-versus-repeat customer mix.
+
+![Customer Analytics](Customers.png)
+
+### 4. Delivery Performance
+
+Tracks delivery duration, late-delivery rates, delivery hotspots, monthly trends, and the relationship between delivery status and review scores.
+
+![Delivery Performance](Delivery.png)
+
+### 5. Payments
+
+Reviews payment value and order volume, payment-type mix, installment distributions, average payment per method, and payment trends over time.
+
+![Payments](Payment.png)
+
+### 6. Insights and Recommendations
+
+Converts dashboard patterns into concise business insights and recommended actions.
+
+![Insights and Recommendations](Insights%20and%20Recommendations.png)
+
+---
+
+## 🔑 Key Findings
+
+- **Delivery satisfaction:** Late orders average 2.3 review points versus 4.2 for on-time orders.
+- **Regional delivery risk:** Alagoas (AL) has the highest late-delivery rate at 21.4%, compared with 6.77% overall.
+- **Retention opportunity:** Only 3% of customers placed more than one order.
+- **Sales concentration:** `health_beauty` is the leading category, contributing 9.3% of total sales.
+- **Payment preference:** Credit cards account for 78.34% of payment value.
+- **Payment behavior:** The average credit-card transaction uses approximately 2.85 installments.
+
+> Dashboard values are a snapshot of the historical report and may differ slightly after slicer selection or source refresh.
+
+---
+
+## 💡 Business Recommendations
+
+- Prioritize carrier and fulfillment improvements in high-risk states such as AL, MA, and SE.
+- Improve estimated delivery dates and proactively communicate delays to reduce customer dissatisfaction.
+- Introduce targeted retention campaigns, loyalty benefits, or post-purchase cross-sell offers.
+- Protect inventory for leading categories and prepare operational capacity around sales peaks.
+- Continue supporting installment programs where they influence basket size, while monitoring repayment risk.
+
+---
+
+## 🗂️ Dataset
+
+**Source:** [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
+
+The dataset contains information from approximately 99K marketplace orders, including orders, items, payments, reviews, customers, sellers, products, geographic data, and category translations.
+The source dataset is not included in this repository; its terms are governed by its provider and are separate from this project's MIT license.
+
+| Attribute | Description |
 |---|---|
-| Portuguese category names | Merged with the translation table to use English names |
-| Missing category names | Replaced with "Unknown" so revenue is not lost |
-| Date/time columns | Delivered and estimated delivery dates converted to **Date** type so same-day deliveries are not counted as late |
-| `customer_id` is created per order | Used `customer_unique_id` for all customer-level analysis |
-| Geolocation has many rows per zip prefix | Reduced to one row per zip code (average coordinates) before relating it to customers and sellers |
-| Orders with more than one review | `[confirm: kept the latest review per order]` |
-| Canceled orders | Excluded from sales measures inside the DAX, so the exclusion is consistent on every page |
+| Analysis period | 2016–2018, with trend charts focused on January 2017–August 2018 |
+| Fact data | Orders and order items |
+| Customer identity | `customer_unique_id` |
+| Delivery metrics | Delivered date, estimated date, and review score |
+| Sales basis | Item price excluding freight |
+| Payment basis | Transaction value including freight |
 
-## Data model
+---
 
-Star-schema style model with order and order-item tables as facts, and customers, products, sellers, geography and a date table as dimensions. All relationships are one-to-many with single-direction filtering.
+## 🧹 Data Preparation
 
-![Data model](images/model.png)
+Power Query was used to clean and standardize the source tables:
 
-## Dashboard pages
-
-1. **Overview:** KPI cards (Total Sales, Total Orders, Average Order Value, Late Delivery %, Average Review Score, Repeat Customer %), monthly sales trend, top categories and orders by state.
-2. **Sales and Products:** top sellers, category treemap, sales by day of week, top categories table.
-3. **Customers:** customers by city, RFM segments, new vs repeat customers.
-4. **Delivery:** late delivery % by state and month, average delivery days and delay, and review score for late vs on-time orders.
-5. **Payments:** payment type mix, installments, average payment per order, payment mix over time.
-6. **Insights:** live, data-driven findings with recommendations.
-
-Slicers for year, month and state are synced across pages.
-
-## Key DAX measures
-
-| Measure | Purpose |
+| Data issue | Applied treatment |
 |---|---|
-| `Total Sales` | Item revenue excluding canceled orders |
-| `Total Orders` | Distinct non-canceled orders |
-| `Avg Order Value` | Total Sales divided by Total Orders |
-| `Late Delivery %` | Late orders divided by delivered orders (uses an `Is Late` column) |
-| `Repeat Customer %` | Customers with more than one order, by `customer_unique_id` |
-| `Avg Review (Item Context)` | Review score that respects product and seller filters (`TREATAS`) |
-| `Payment Mix %` | Share of payment value per payment type (`ALL`) |
-| `Segment` (RFM table) | Recency, frequency and monetary segmentation |
+| Portuguese category names | Joined with the category-translation table |
+| Missing category names | Replaced with `Unknown` |
+| Delivery timestamps | Converted to date values for accurate same-day comparisons |
+| Order-level customer identifiers | Used `customer_unique_id` for customer and retention analysis |
+| Duplicate geolocation records | Aggregated to one coordinate per zip-prefix value |
+| Canceled orders | Excluded consistently from sales measures |
 
-## Key findings
+---
 
-> Fill these in from your Insights page. Keep each finding to one sentence with a number.
+## 🧱 Data Model
 
-1. **Delivery and satisfaction:** Late orders average **[X]** stars vs **[Y]** for on-time orders.
-2. **Delivery hotspots:** **[state]** has the highest late rate at **[X]%**, against **[Y]%** overall.
-3. **Sales concentration:** **[category]** leads revenue with **[X]%** of sales.
-4. **Retention:** Only **[X]%** of customers ordered more than once.
-5. **Payments:** Credit cards make up **[X]%** of payment value, averaging **[Y]** installments.
-6. **Seasonality:** Sales peaked in **[month]** at R$ **[X]M**.
+The report uses a dimensional model with separate fact and dimension tables. Relationships are predominantly one-to-many and use single-direction filtering.
 
-## Recommendations
+![Data Model](Models.png)
 
-- Improve delivery reliability in the highest-late regions, and set more realistic delivery estimates.
-- Add post-purchase offers or a loyalty program to raise repeat purchases.
-- Support high-value baskets with installment promotions.
-- Plan stock and delivery capacity ahead of the seasonal peak.
+The model separates order-level transactions, item-level sales, customer attributes, seller and product dimensions, geography, payment information, reviews, and the date table.
 
-## Limitations
+---
 
-- The RFM table is calculated across all orders, so date and state slicers do not filter it.
-- About 97% of customers have a single order, so frequency scoring uses fixed rules instead of percentiles.
-- Late-delivery rates for states with few orders are volatile, so interpret them with the order count.
-- The data is a historical sample, so the findings describe that period, not current performance.
-- Sales use item price (excluding freight). Payment totals include freight, so the two figures differ by design.
+## 📐 Analytical Logic
 
-## Skills demonstrated
+Selected DAX patterns used in the report include:
 
-Power Query data cleaning, data modeling (star schema, relationships), DAX (CALCULATE, TREATAS, iterators, time and RFM logic), KPI design, conditional formatting, slicer synchronization, and data storytelling.
+| Measure or logic | Purpose |
+|---|---|
+| `Total Sales` | Calculates item revenue while excluding canceled orders |
+| `Total Orders` | Counts distinct non-canceled orders |
+| `Avg Order Value` | Divides total sales by order count |
+| `Late Delivery %` | Calculates late delivered orders as a share of delivered orders |
+| `Repeat Customer %` | Identifies customers with more than one `customer_unique_id` |
+| `Avg Review (Item Context)` | Preserves review context across product and seller filters |
+| `Payment Mix %` | Calculates a payment type's share using context controls |
+| RFM segmentation | Groups customers by recency, frequency, and monetary value |
 
-## How to open
+---
 
-1. Download the `.pbix` file from this repository.
-2. Open it in Power BI Desktop (free).
-3. Use the slicers on the left of each page to explore.
+## 🛠️ Tools and Skills
 
-## Files
+- Microsoft Power BI
+- Power Query (M)
+- DAX
+- Relational data modeling
+- Star-schema design
+- Customer segmentation
+- Time-series analysis
+- Delivery and operational KPI analysis
+- Executive dashboard design
+- Data storytelling and recommendations
 
-- `Olist_Dashboard.pbix`: the Power BI report
-- `images/`: page and model screenshots
-- `README.md`: this file
+---
 
-## Author
+## 🧰 Prerequisites and Dependencies
+
+- Windows
+- [Microsoft Power BI Desktop](https://powerbi.microsoft.com/desktop/) to open and interact with the `.pbix` report.
+- Git, if you want to clone the repository.
+
+The report's calculations and data model are contained in the Power BI file. There are no Python, Node.js, or other package dependencies, so `requirements.txt` and `package.json` do not apply. The linked Olist public dataset is only needed if you want to recreate or refresh the report from source data.
+
+## 📥 Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/rosan2004/Olist-E-commerce-Customer-Analytics-Dashboard-Power-BI-.git
+   ```
+
+2. Change to the project directory:
+
+   ```bash
+   cd Olist-E-commerce-Customer-Analytics-Dashboard-Power-BI-
+   ```
+
+3. Install and launch [Power BI Desktop](https://powerbi.microsoft.com/desktop/) on Windows.
+4. Open `Olist_Ecommerce_Customer_Analytics.pbix` in Power BI Desktop.
+
+Alternatively, download the `.pbix` file directly from the repository and open it in Power BI Desktop.
+
+## ▶️ Usage
+
+The report is an interactive desktop dashboard, not a command-line application. Open the PBIX file, then:
+
+1. Choose Year, Month, or State in the synchronized slicers.
+2. Select chart elements to cross-filter or highlight related visuals.
+3. Visit the six report pages using the page navigation: Overview, Sales, Customers, Delivery, Payments, and Insights.
+
+PowerShell can open the report from the project directory:
+
+```powershell
+Start-Process .\Olist_Ecommerce_Customer_Analytics.pbix
+```
+
+The report's DAX calculated columns, tables, and measures are documented in [DAX_Formulas.md](DAX_Formulas.md).
+
+## ⚙️ Configuration
+
+No environment variables or application configuration files are used. The report's data model and calculations are stored in the Power BI file. If you refresh or rebuild it from source, use the [Olist dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) and update data-source paths in Power BI as needed.
+
+## 🔌 API
+
+Not applicable: this repository contains a Power BI report and formula reference; it does not expose an application API.
+
+## 🧪 Testing
+
+There is no automated test suite or CI pipeline. To manually verify the report:
+
+1. Open the PBIX file in Power BI Desktop and confirm all six report pages load.
+2. Change the Year, Month, and State slicers and verify that the visuals respond.
+3. Select chart elements and confirm cross-filtering/highlighting works.
+4. Compare displayed measures with the definitions in [DAX_Formulas.md](DAX_Formulas.md).
+
+If Power BI reports a missing source, check the dataset connection in Power BI Desktop. The repository does not include the raw Kaggle CSV files.
+
+---
+
+## ⚠️ Limitations
+
+- The RFM table is calculated across the full order population, so some RFM results are not affected by every report slicer.
+- Most customers place only one order, making repeat-purchase frequencies small and sensitive to filtering.
+- State-level late-delivery rates should be interpreted with order volume; low-volume states can be volatile.
+- The dataset represents a historical period and should not be treated as current market performance.
+- Sales use item price, while payment values include freight, so they are not directly interchangeable.
+
+---
+
+## 📁 Repository Structure
+
+```text
+.
+├── .gitignore                                  # Power BI temporary files and OS metadata
+├── CONTRIBUTING.md                             # Fork, branch, commit, and PR workflow
+├── DAX_Formulas.md                             # DAX calculations and model notes
+├── LICENSE                                     # MIT license
+├── README.md                                   # Project guide and dashboard overview
+├── Olist_Ecommerce_Customer_Analytics.pbix     # Interactive Power BI report
+├── Customers.png                               # Customer analytics page screenshot
+├── Delivery.png                                # Delivery performance page screenshot
+├── Insights and Recommendations.png            # Insights page screenshot
+├── Models.png                                  # Data model screenshot
+├── Overview.png                                # Executive overview screenshot
+├── Payment.png                                 # Payments page screenshot
+├── Sales.png                                   # Sales and products page screenshot
+└── Formula                                     # Empty placeholder file
+```
+
+The repository is kept flat because it contains a single report and its supporting assets. `Formula` is not required to open or use the dashboard.
+
+## 🤝 Contributing
+
+Contributions such as clearer formula explanations, report usability improvements, and corrected documentation are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the fork, branch, commit, and pull request workflow.
+
+This repository contains no conventional application source file with functions or classes to annotate. The report calculations are DAX expressions, and their purposes and usage are documented in `DAX_Formulas.md`.
+
+## 📜 License
+
+This project is released under the [MIT License](LICENSE).
+
+---
+
+## 👤 Author
 
 **Rosan Choudhury**
+
+- GitHub: [@rosan2004](https://github.com/rosan2004)
+- Questions or suggestions: [Open a repository issue](https://github.com/rosan2004/Olist-E-commerce-Customer-Analytics-Dashboard-Power-BI-/issues)
+
+---
+
+## 🙏 Acknowledgements
+
+- Olist and Kaggle for the public Brazilian e-commerce dataset.
+- The open-source analytics community for documenting marketplace and e-commerce analysis patterns.
