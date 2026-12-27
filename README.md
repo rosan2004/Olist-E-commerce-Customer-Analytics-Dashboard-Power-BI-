@@ -1,6 +1,12 @@
 # Olist E-Commerce Customer Analytics Dashboard
 
-### A six-page Power BI dashboard analyzing 99K+ Brazilian e-commerce orders
+### 📊 An interactive Power BI dashboard exploring 99K+ Brazilian e-commerce orders
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+![Power BI](https://img.shields.io/badge/Power%20BI-Report-F2C811?logo=powerbi&logoColor=black)
+![DAX](https://img.shields.io/badge/DAX-Formula%20Language-blue)
+
+> **Build status:** No automated build or CI workflow is configured for this Power BI report.
 
 ![Overview Dashboard](Overview.png)
 
@@ -104,6 +110,7 @@ Converts dashboard patterns into concise business insights and recommended actio
 **Source:** [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
 
 The dataset contains information from approximately 99K marketplace orders, including orders, items, payments, reviews, customers, sellers, products, geographic data, and category translations.
+The source dataset is not included in this repository; its terms are governed by its provider and are separate from this project's MIT license.
 
 | Attribute | Description |
 |---|---|
@@ -173,19 +180,67 @@ Selected DAX patterns used in the report include:
 
 ---
 
-## ▶️ How to Use
+## 🧰 Prerequisites and Dependencies
 
-### Requirements
+- Windows
+- [Microsoft Power BI Desktop](https://powerbi.microsoft.com/desktop/) to open and interact with the `.pbix` report.
+- Git, if you want to clone the repository.
 
-- [Microsoft Power BI Desktop](https://powerbi.microsoft.com/desktop/)
-- Windows operating system
+The report's calculations and data model are contained in the Power BI file. There are no Python, Node.js, or other package dependencies, so `requirements.txt` and `package.json` do not apply. The linked Olist public dataset is only needed if you want to recreate or refresh the report from source data.
 
-### Opening the Report
+## 📥 Installation
 
-1. Download `Olist_Ecommerce_Customer_Analytics.pbix`.
-2. Open the file in Power BI Desktop.
-3. Use the synchronized Year, Month, and State slicers to filter the dashboard.
-4. Use visual-level filters and cross-highlighting to drill into categories, states, and customers.
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/rosan2004/Olist-E-commerce-Customer-Analytics-Dashboard-Power-BI-.git
+   ```
+
+2. Change to the project directory:
+
+   ```bash
+   cd Olist-E-commerce-Customer-Analytics-Dashboard-Power-BI-
+   ```
+
+3. Install and launch [Power BI Desktop](https://powerbi.microsoft.com/desktop/) on Windows.
+4. Open `Olist_Ecommerce_Customer_Analytics.pbix` in Power BI Desktop.
+
+Alternatively, download the `.pbix` file directly from the repository and open it in Power BI Desktop.
+
+## ▶️ Usage
+
+The report is an interactive desktop dashboard, not a command-line application. Open the PBIX file, then:
+
+1. Choose Year, Month, or State in the synchronized slicers.
+2. Select chart elements to cross-filter or highlight related visuals.
+3. Visit the six report pages using the page navigation: Overview, Sales, Customers, Delivery, Payments, and Insights.
+
+PowerShell can open the report from the project directory:
+
+```powershell
+Start-Process .\Olist_Ecommerce_Customer_Analytics.pbix
+```
+
+The report's DAX calculated columns, tables, and measures are documented in [DAX_Formulas.md](DAX_Formulas.md).
+
+## ⚙️ Configuration
+
+No environment variables or application configuration files are used. The report's data model and calculations are stored in the Power BI file. If you refresh or rebuild it from source, use the [Olist dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) and update data-source paths in Power BI as needed.
+
+## 🔌 API
+
+Not applicable: this repository contains a Power BI report and formula reference; it does not expose an application API.
+
+## 🧪 Testing
+
+There is no automated test suite or CI pipeline. To manually verify the report:
+
+1. Open the PBIX file in Power BI Desktop and confirm all six report pages load.
+2. Change the Year, Month, and State slicers and verify that the visuals respond.
+3. Select chart elements and confirm cross-filtering/highlighting works.
+4. Compare displayed measures with the definitions in [DAX_Formulas.md](DAX_Formulas.md).
+
+If Power BI reports a missing source, check the dataset connection in Power BI Desktop. The repository does not include the raw Kaggle CSV files.
 
 ---
 
@@ -203,22 +258,42 @@ Selected DAX patterns used in the report include:
 
 ```text
 .
-├── Olist_Ecommerce_Customer_Analytics.pbix
-├── Overview.png
-├── Sales.png
-├── Customers.png
-├── Delivery.png
-├── Payment.png
-├── Insights and Recommendations.png
-├── Models.png
-└── README.md
+├── .gitignore                                  # Power BI temporary files and OS metadata
+├── CONTRIBUTING.md                             # Fork, branch, commit, and PR workflow
+├── DAX_Formulas.md                             # DAX calculations and model notes
+├── LICENSE                                     # MIT license
+├── README.md                                   # Project guide and dashboard overview
+├── Olist_Ecommerce_Customer_Analytics.pbix     # Interactive Power BI report
+├── Customers.png                               # Customer analytics page screenshot
+├── Delivery.png                                # Delivery performance page screenshot
+├── Insights and Recommendations.png            # Insights page screenshot
+├── Models.png                                  # Data model screenshot
+├── Overview.png                                # Executive overview screenshot
+├── Payment.png                                 # Payments page screenshot
+├── Sales.png                                   # Sales and products page screenshot
+└── Formula                                     # Empty placeholder file
 ```
+
+The repository is kept flat because it contains a single report and its supporting assets. `Formula` is not required to open or use the dashboard.
+
+## 🤝 Contributing
+
+Contributions such as clearer formula explanations, report usability improvements, and corrected documentation are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the fork, branch, commit, and pull request workflow.
+
+This repository contains no conventional application source file with functions or classes to annotate. The report calculations are DAX expressions, and their purposes and usage are documented in `DAX_Formulas.md`.
+
+## 📜 License
+
+This project is released under the [MIT License](LICENSE).
 
 ---
 
 ## 👤 Author
 
 **Rosan Choudhury**
+
+- GitHub: [@rosan2004](https://github.com/rosan2004)
+- Questions or suggestions: [Open a repository issue](https://github.com/rosan2004/Olist-E-commerce-Customer-Analytics-Dashboard-Power-BI-/issues)
 
 ---
 
