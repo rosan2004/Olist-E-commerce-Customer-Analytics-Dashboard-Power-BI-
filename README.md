@@ -99,6 +99,7 @@ Converts dashboard patterns into concise business insights and recommended actio
 - **Sales concentration:** `health_beauty` is the leading category, contributing 9.3% of total sales.
 - **Payment preference:** Credit cards account for 78.34% of payment value.
 - **Payment behavior:** The average credit-card transaction uses approximately 2.85 installments.
+- **Peak sales period:** Sales peaked in November 2017 at R$ 0.99M.
 
 > Dashboard values are a snapshot of the historical report and may differ slightly after slicer selection or source refresh.
 
@@ -110,6 +111,7 @@ Converts dashboard patterns into concise business insights and recommended actio
 - Improve estimated delivery dates and proactively communicate delays to reduce customer dissatisfaction.
 - Introduce targeted retention campaigns, loyalty benefits, or post-purchase cross-sell offers.
 - Protect inventory for leading categories and prepare operational capacity around sales peaks.
+- Plan additional inventory, staffing, and marketing capacity for the November sales peak.
 - Continue supporting installment programs where they influence basket size, while monitoring repayment risk.
 
 ---
