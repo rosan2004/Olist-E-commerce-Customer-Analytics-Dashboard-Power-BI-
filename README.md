@@ -87,7 +87,7 @@ Reviews payment value and order volume, payment-type mix, installment distributi
 
 Converts dashboard patterns into concise business insights and recommended actions.
 
-![Insights and Recommendations](InsightsandRecommendations.png)
+![Insights and Recommendations](Insights%20and%20Recommendations.png)
 
 ---
 
