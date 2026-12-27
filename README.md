@@ -24,6 +24,15 @@ The report combines an analytical data model with synchronized slicers and execu
 - How does delivery delay affect customer review scores?
 - Which payment methods and installment patterns dominate purchasing behavior?
 
+## ✨ Key Features
+
+- Six report pages for executive overview, sales, customers, delivery, payments, and recommendations.
+- Synchronized Year, Month, and State slicers with visual cross-filtering and highlighting.
+- DAX measures for sales, orders, customer retention, delivery performance, reviews, and payment mix.
+- RFM customer segmentation for recency, frequency, and monetary analysis.
+- Power Query preparation and a dimensional data model for marketplace orders and related entities.
+- In-report insights that summarize observed business patterns and recommendations.
+
 ---
 
 ## 📊 Dashboard at a Glance
