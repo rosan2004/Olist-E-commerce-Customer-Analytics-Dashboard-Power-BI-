@@ -159,7 +159,65 @@ The model separates order-level transactions, item-level sales, customer attribu
 
 ---
 
-## 📐 Analytical Logic
+## 📐 DAX Measures
+
+The report stores reusable measures in the `_Measures` table. The formulas below cover the main sales, delivery, customer, and payment KPIs.
+
+### Total Sales
+
+```dax
+Total Sales =
+CALCULATE(
+    SUM(olist_order_items_dataset[price]),
+    olist_orders_dataset[order_status] <> "canceled"
+)
+```
+
+### Average Order Value
+
+```dax
+Avg Order Value = DIVIDE([Total Sales], [Total Orders])
+```
+
+### Late Delivery Percentage
+
+```dax
+Late Delivery % =
+DIVIDE(
+    [Late Orders],
+    [Delivered Orders]
+)
+```
+
+### Repeat Customer Percentage
+
+```dax
+Repeat Customer % =
+VAR CustomerOrders =
+    ADDCOLUMNS(
+        VALUES(olist_orders_dataset[customer_unique_id]),
+        "@Orders", CALCULATE(DISTINCTCOUNT(olist_orders_dataset[order_id]))
+    )
+VAR RepeatCustomers =
+    COUNTROWS(FILTER(CustomerOrders, [@Orders] > 1))
+RETURN
+    DIVIDE(RepeatCustomers, [Customers Ordered])
+```
+
+### Payment Mix Percentage
+
+```dax
+Payment Mix % =
+DIVIDE(
+    [Payment Value],
+    CALCULATE(
+        [Payment Value],
+        ALL(olist_order_payments_dataset[payment_type])
+    )
+)
+```
+
+For the complete formula reference, including DAX calculated columns, calculated tables, RFM segmentation, delivery, review, customer, payment, and insight measures, see [DAX_Formulas.md](DAX_Formulas.md).
 
 Selected DAX patterns used in the report include:
 
